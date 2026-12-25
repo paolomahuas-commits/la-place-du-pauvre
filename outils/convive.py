@@ -78,10 +78,10 @@ def gueule(q): # du nez jusqu'au milieu de la poitrine
     u=q[:,0];y=q[:,1];h=np.interp(y,[1.76,1.95,2.08,2.12,2.15,2.180,2.196,2.21],[-.08,-.05,0,.028,.034,.024,0,-.08]);z=np.interp(y,[1.76,2.0,2.2],[.235,.205,.215]);return np.maximum(np.abs(u)-h,-(q[:,2]-(z-.105)))
 def tete(p):
     q=p;d=crane(q);d=smin(d,cap(p,T+(0,-.075,-.005),(0,1.93,.03),.088,.115),.05);d=smin(d,cap(p,T+(0,-.075,.055),(0,1.88,.120),.060,.085),.05)
-    for x in(1,-1): # paupières gonflées
-        d=smin(d,smax(sph(q,T+(x*OE[0],OE[1],OE[2]),.0272),-sph(q,T+(x*OE[0],OE[1],OE[2]),.0190),.002)+np.maximum(0,.020-np.abs(q[:,1]-T[1]-OE[1]-.0015+.10*np.abs(q[:,0])*0))*.9*(np.abs(q[:,1]-T[1]-OE[1]+.001+.16*(np.abs(q[:,0])-OE[0]))<.0052)*(q[:,2]>T[2]+OE[2]),.004)
+    for x in(1,-1): # paupières : une coque ouverte en amande
+        c=T+(x*OE[0],OE[1],OE[2]);lid=smax(sph(q,c,.0262),-sph(q,c,.0194),.002);lid=smax(lid,-ell(q,c+(0,-.001,.026),(.0210,.0082,.022)),.003);d=smin(d,lid,.006)
     d=smax(d,-gueule(q),.010);l=np.abs(gueule(q));d=d-.0065*np.exp(-(l/.010)**2)*(q[:,2]>T[2]+.02)                                          # lèvres épaisses, sur toute la longueur
-    r=.0022*np.sin(q[:,1]*300+20*np.abs(q[:,0])+6*fbm(p,12,2,8))*np.exp(-((q[:,1]-T[1]-.092)/.030)**2)*(q[:,2]>T[2]+.03)                                # front plissé
+    r=.0007*np.sin(q[:,1]*300+20*np.abs(q[:,0])+6*fbm(p,12,2,8))*np.exp(-((q[:,1]-T[1]-.092)/.030)**2)*(q[:,2]>T[2]+.03)                                # front plissé
     for x in(1,-1):
         dx=q[:,0]-T[0]-x*.064;dy=q[:,1]-T[1]-.014;a=np.arctan2(dy,dx*x);rr=np.hypot(dx,dy);r=r+.0016*np.sin(a*15)*np.exp(-((rr-.026)/.017)**2)*(dx*x>-.004)                       # pattes d'oie
         s=q[:,1]-(T[1]-.030)+1.15*(np.abs(q[:,0])-.030);r=r-.0050*np.exp(-(s/.0050)**2)*(q[:,0]*x>.020)*(np.abs(q[:,0])<.070)*(q[:,2]>T[2]+.03)                                  # sillons
@@ -153,7 +153,6 @@ add(mains,(-1.16,.55,-.10),(1.16,1.30,.34),.0062,(.40,.36,.33),'mains',17000,'no
 add(tete,(-.20,1.74,-.18),(.20,2.45,.32),.0040,(.50,.47,.43),'tete',30000,'noel_peau',ds=(.006,.015,.035,.07),k=.30,mod=peau,var=.10)
 add(yeux,(-.07,2.23,.165),(.07,2.29,.235),.0020,(.4,.3,.25),'yeux',2400,'noel_oeil',ds=(.003,),k=.9,mod=oeil,var=0)
 add(dents,(-.075,1.77,.06),(.075,2.21,.26),.0022,(.30,.215,.110),'dents',9000,'noel_dents',ds=(.004,.01),k=.4,mod=dent)
-add(bonnet,(-.20,1.55,-.30),(.20,2.50,.20),.0078,RO,'bonnet',7000,'noel_velours',mod=veines)
 # ---------------------------------------------------------------- poils : mèches plates, texture poils.png (4 colonnes : 2 longues, 2 courtes)
 class Poils:
     def __init__(s): s.V=[];s.T=[];s.U=[];s.C=[];s.N=[];s.W=[];s.n=0
@@ -197,6 +196,19 @@ def anneau(y,rx,rz,cz,w=None):
 def tube_(n,pts,r,cn):
     pass
 barbe()
+def crane_cheveux(): # la chevelure : part du sommet, tombe derrière et sur les côtés, sans masquer le visage
+    c=T+np.array([0,.055,-.030]);ray=np.array([.110,.124,.128])
+    n=0
+    while n<int(1800*q_):
+        v=R.normal(size=3);v/=np.linalg.norm(v)
+        if v[1]<.05 or (v[2]>.55 and v[1]<.80): continue
+        n+=1;s0=c+v*ray;g=10;t=np.linspace(0,1,g)[:,None];x=1 if v[0]>=0 else -1;L=.55+.65*R.random()
+        cote=np.array([x*(.085+.02*R.random()),-.02,min(v[2],.25)*.12-.04]) # vers la tempe puis vers le bas
+        mid=s0*(1-np.minimum(1,t*2.6))+(c+cote+np.array([0,.02*R.random(),-.05*R.random()]))*np.minimum(1,t*2.6)
+        arc=v*.022*np.sin(np.minimum(1,t*2.6)*np.pi)
+        pts=mid+arc+np.array([0,-1,0])*L*np.maximum(0,t-.25)**1.15+np.array([x*.05,0,-.03])*t**2+np.array([1,0,.5])*.008*np.sin(t*8+R.uniform(0,6.3))*t
+        X.meche(pts,v,.008+.012*R.random(),int(R.random()<.6),np.repeat(teinte()[None]*(.55+.5*R.random()),g,0),'tete')
+crane_cheveux()
 X.objet('poils')
 # ---------------------------------------------------------------- squelette et poids
 z=lambda p:(p[0],-p[2],p[1])

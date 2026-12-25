@@ -1,0 +1,10 @@
+// La créature vue en jeu : au fond de la nef, à la lampe, puis au moment de la capture.
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');const R=path.join(__dirname,'..');
+const M={'.html':'text/html; charset=utf-8','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.glb':'model/gltf-binary','.mp3':'audio/mpeg','.woff2':'font/woff2','.json':'application/json'};
+const srv=http.createServer((q,r)=>{const f=path.join(R,decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/,'/index.html'));fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':M[path.extname(f)]||'application/octet-stream'});r.end(b)})});
+srv.listen(0,async()=>{const out=process.argv[2];const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--mute-audio']});const p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',x=>console.log(x.message));
+await p.goto(`http://localhost:${srv.address().port}/index.html?manuel&test&dpr=1&q=haut&zone=eglise&etape=0`);await p.waitForFunction(()=>window.G&&G.pretJeu,null,{timeout:150000});
+const shot=async(n,f,arg)=>{const d=await p.evaluate(f,arg);fs.writeFileSync(`${out}/${n}.jpg`,Buffer.from(d.slice(23),'base64'))};
+for(const[n,d]of[['loin',7],['pres',2.6]])await shot(n,async d=>{const G=window.G,N=G.Z.col;G.triche=true;for(let i=0;i<20;i++){G.pas(.1);await 0}N.apparait(0,-1,0);N.etat='pose';N.regarde=true;N.danger=false;G.J.fige=0;G.J.pose(0,-1+d,0);G.J.lampe=true;for(let i=0;i<12;i++){G.pas(.05);await 0}N.p.set(0,N.p.y,-1);G.pas(.02);G.M.fx.noir=1;G.M.rendre(G.Z.scene,G.temps);return document.getElementById('jeu').toDataURL('image/jpeg',.92)},d);
+await shot('capture',async()=>{const G=window.G;G.triche=false;G.capture();for(let i=0;i<14;i++){G.pas(.05);await 0}G.M.rendre(G.Z.scene,G.temps);return document.getElementById('jeu').toDataURL('image/jpeg',.92)});
+await b.close();srv.close()})
