@@ -22,7 +22,7 @@ const TABLE={
     C('grain','Grain de l’image','',0,2,.1),C('halo','Halo des lumières','',0,2,.1),C('aberr','Franges de couleur','Léger décalage des couleurs au bord de l’image.',0,2,.1),
     C('neige','Poussière dans l’air','La réduire allège aussi le calcul.',.2,1,.1),
     L('ips','Images par seconde','Limiter réduit le bruit du ventilateur.',[[0,'Sans limite'],[60,'60 au maximum'],[30,'30 au maximum']]),B('compteur','Afficher les images par seconde',''),{c:'bouton',t:'Plein écran',b:'Activer ou quitter',fn:'plein'}],
-  Son:[C('vol','Volume général','',0,1,.02),C('vFx','Effets','Pas, conduits, grelots, souffle.',0,1,.05),C('vAmb','Ambiance','Bourdonnements, feu, machines.',0,1,.05),C('vMus','Musique','',0,1,.05),C('vSurs','Sursauts','Les sons les plus violents.',.2,1,.05),
+  Son:[C('vol','Volume général','',0,1,.02),C('vFx','Effets','Pas, pas, vaisselle, souffle.',0,1,.05),C('vAmb','Ambiance','Bourdonnements, feu, machines.',0,1,.05),C('vMus','Musique','',0,1,.05),C('vSurs','Sursauts','Les sons les plus violents.',.2,1,.05),
     L('casque','Écoute','Au casque, vous entendez d’où vient le bruit.',[[true,'Casque'],[false,'Haut-parleurs']]),B('nuit','Mode nuit','Rapproche les sons faibles et les sons forts.'),B('mono','Son mono','Le même son dans les deux oreilles.'),{c:'bouton',t:'Tester le son',b:'Écouter les grelots',fn:'test'}],
   Commandes:[C('sens','Sensibilité de la souris','',.2,3,.05,dec),B('inverse','Inverser l’axe vertical',''),C('lissage','Lissage de la souris','Mouvements plus doux, moins directs.',0,1,.1),
     L('courir','Courir','',[['tenir','Maintenir la touche'],['bascule','Appuyer une fois']]),L('yeux','Fermer les yeux','',[['tenir','Maintenir la touche'],['bascule','Appuyer une fois']]),{c:'touches'},{c:'boutons'}],
