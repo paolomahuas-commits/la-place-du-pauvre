@@ -1,0 +1,10 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');const R=path.join(__dirname,'..');
+const M={'.html':'text/html; charset=utf-8','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.glb':'model/gltf-binary','.mp3':'audio/mpeg','.woff2':'font/woff2'};
+const srv=http.createServer((q,r)=>{const f=path.join(R,decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/,'/index.html'));fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':M[path.extname(f)]||'application/octet-stream'});r.end(b)})});
+// parcours réel, à la souris et au clavier : menu, nouvelle partie, prologue, premiers pas, pause
+srv.listen(0,async()=>{const out=process.argv[2];const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--mute-audio']});const p=await b.newPage({viewport:{width:960,height:540}});const E=[];p.on('pageerror',x=>E.push(x.message));p.on('response',r=>{if(r.status()>=400)E.push(r.status()+' '+r.url())});
+await p.goto(`http://localhost:${srv.address().port}/index.html?q=bas&dpr=1`);await p.waitForSelector('#menu.vis',{timeout:200000});await p.waitForTimeout(6000);await p.screenshot({path:out+'/m0.png'});
+await p.click('#bJouer');await p.waitForTimeout(1500);await p.screenshot({path:out+'/m1.png'});await p.click('#fNeuf [type=submit]');await p.waitForTimeout(5000);await p.screenshot({path:out+'/m2.png'});
+for(let i=0;i<14&&await p.evaluate(()=>G.nomZ!=='place'||G.mode!=='jeu');i++){await p.keyboard.press('Space');await p.waitForTimeout(3000)}await p.waitForTimeout(8000);await p.screenshot({path:out+'/m3.png'});
+await p.keyboard.down('KeyW');await p.waitForTimeout(6000);await p.keyboard.up('KeyW');console.log(await p.evaluate(()=>[G.nomZ,G.mode,G.J.p.z.toFixed(1)].join(' ')));await p.keyboard.press('Escape');await p.waitForTimeout(3000);await p.screenshot({path:out+'/m4.png'});
+console.log(E.slice(0,8).join('\n')||'aucune erreur');await b.close();srv.close()})
