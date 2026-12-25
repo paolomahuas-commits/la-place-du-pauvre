@@ -4,13 +4,17 @@ import {Zone} from '../zone.js';
 import {Bat,seme,alea,meubles,fenetre,ecrit} from '../construire.js';
 import {deco} from '../objets.js';
 import {Noel} from '../convive.js';
+import {halo,branches,tapis,sapinNoel,vitrail,tableau,carreaux,rayon,lustre} from '../decor.js';
 import {V,PI,couvert,mot,prend,FORMES,ronde,troisCoups,sac} from '../village.js';
 export class ZoneEglise extends Zone{
   async construit(){const G=this.G,E=G.etat,B=this.B;seme(91);const H=6.5;this.interieur([-10.2,-.2,-15.2,10.2,H+.2,15.2],{dens:.022,brume:0x040508,pas:.75,pous:.5});this.bornes=[-10,-15,10,15];this.centre=V(0,2,3);this.surface=()=>'pierre';this.expo=1.7;
     B.box('pierre',0,-.06,0,20,.12,30,{duv:0,var:0});deco.salle(B,-10,-15,10,15,H,{mur:'pierre_int',bas:0,plafond:true,corniche:false,sol:false});
     for(const z of[-8,-2,4,10])for(const s of[-1,1]){B.cyl('pierre_int',s*6,H/2,z,.36,.34,H,{seg:14,col:true});B.box('bois',0,H-.2,z,20,.28,.3)}
-    for(const z of[-5,1,7])for(const s of[-1,1]){fenetre(B,s*9.86,3.4,z,1.0,2.6,-s*PI/2,{neige:false});this.vol.lampe(s*8.6,3.6,z,'#6a86d0',2.6,7,0)}
+    for(const z of[-5,1,7])for(const s of[-1,1]){fenetre(B,s*9.86,3.4,z,1.0,2.6,-s*PI/2,{neige:false});vitrail(this,s*9.78,3.4,z,-s*PI/2,.94,2.5,z*7+s+40);rayon(this,s*9.7,3.8,z,s*6.4,0,z,1.1,z===1?'#c07868':'#6a88d8',.11);this.vol.lampe(s*8.6,3.6,z,z===1?'#c06a60':'#6a86d0',3.2,7,0)}
     for(let z=-4;z<=7;z+=1.9)for(const s of[-1,1])B.at(s*2.7,0,z,PI,()=>meubles.banc_eglise(B,3.0));
+    vitrail(this,0,4.4,-14.86,0,1.6,3.4,5);tapis(this,0,1,1.5,17,'#5a1418');tapis(this,0,-12.2,3.4,2.2,'#5a1418',.25);for(const s of[-1,1]){sapinNoel(this,s*3.6,-12.8,2.8);for(let z=-4;z<=7;z+=3.8){meubles.bougie(B,s*4.35,1.06,z,.2);B.cyl('fonte',s*4.35,.53,z,.02,.08,1.06,{seg:8});halo(this,s*4.35,1.33,z,'#ffb050',.45,.45);this.vol.lampe(s*4.3,1.5,z,'#ffa040',1.1,3.5,0)}}
+    for(const x of[-1.3,-.9,.9,1.3])halo(this,x,1.66,-13.2,'#ffb050',.7,.65);for(const z of[-2,4])branches(this,-6,3.4,z,6,3.4,z,{arc:2,f:.6});
+    lustre(this,0,3.9,-3);lustre(this,0,3.9,5);rayon(this,0,5,-14.7,0,.3,-9.5,1.8,'#8aa0e0',.09);
     // l'autel, la crèche, les cierges
     B.box('marbre_mur',0,.12,-12.4,8,.24,4);this.plate(0,-12.4,8,4,.24);B.box('marbre_mur',0,.75,-13.2,3.0,1.0,.9,{col:true});B.box('creme',0,1.27,-13.2,3.2,.03,1.0);for(const x of[-1.3,-.9,.9,1.3]){meubles.bougie(B,x,1.29,-13.2,.3)}this.vol.lampe(0,2.0,-12.4,'#ffb060',7,9,0);
     B.at(5.6,0,-12.6,-.6,()=>{B.box('bois',0,.4,0,2.0,.08,.9);for(const s of[-1,1])B.box('bois',s*.9,.2,0,.1,.4,.8);for(const[x,c,h]of[[-.6,'#2a3a6a',.4],[-.15,'#7a2a2a',.32],[.5,'#8a7a5a',.36]]){B.cyl('tissu',x,.44+h/2,0,.1,.03,h,{teinte:c,seg:10});B.sph('creme',x,.44+h+.06,0,.065)}meubles.chaise(B,'bois',false);B.col(0,.5,0,2.0,1.0,.9,0,{vue:false})});
@@ -43,10 +47,12 @@ export class ZoneEglise extends Zone{
 export class ZoneReveillon extends Zone{
   async construit(){const G=this.G,E=G.etat,B=this.B;seme(3);const H=3;this.interieur([-5.2,-.2,-5.2,5.2,H+.2,5.2],{dens:.02,brume:0x070402,pas:.5,pous:.3});this.bornes=[-5,-5,5,5];this.centre=V(0,1.6,2);this.surface=()=>'bois';this.expo=1.3;
     B.box('parquet',0,-.06,0,10,.12,10,{duv:0,var:0});deco.salle(B,-5,-5,5,5,H,{mur:'papier_or',bas:1.0,plafond:true,corniche:true,sol:false});for(const x of[-2.6,0,2.6])B.box('bois',x,H-.09,0,.18,.18,10);
-    fenetre(B,-4.86,1.7,0,1.2,1.2,PI/2,{neige:false});fenetre(B,4.86,1.7,0,1.2,1.2,-PI/2,{neige:false});
+    fenetre(B,-4.86,1.7,0,1.2,1.2,PI/2,{neige:false});carreaux(this,-4.86,1.7,0,PI/2,1.2,1.2);carreaux(this,4.86,1.7,0,-PI/2,1.2,1.2);lustre(this,0,2.25,0);fenetre(B,4.86,1.7,0,1.2,1.2,-PI/2,{neige:false});
+    tapis(this,0,0,4.4,3.6);sapinNoel(this,-4.1,-3.2,2.5);tableau(this,0,1.85,-4.86,0,.9,.62);tableau(this,1.7,1.8,-4.86,0,.4,.52,1);tableau(this,-1.7,1.8,-4.86,0,.4,.52,1);tableau(this,4.86,1.8,-2.6,-PI/2,.6,.46);branches(this,-4.8,2.72,-4.82,4.8,2.72,-4.82,{arc:4});
+    for(const[x,h]of[[0,.26],[-.18,.18]])halo(this,x,.77+h+.04,x?.05:0,'#ffb050',.6,.4);for(const[x,h]of[[3.1,.2],[3.7,.14]])halo(this,x,.94+h,-4.6,'#ffb050',.8,.55);
     B.at(-3.4,0,-4.5,0,()=>meubles.armoire(B,1.3,2.2,.6,false));B.at(3.4,0,-4.6,0,()=>meubles.commode(B,1.5,.9,.5));for(const[x,z,h]of[[3.1,-4.6,.2],[3.7,-4.6,.14]])meubles.bougie(B,x,.9,z,h);
     B.at(0,0,0,0,()=>meubles.table(B,2.0,1.2));B.box('creme',0,.765,0,1.9,.008,1.1,{var:0});for(const[x,z,r]of[[-.6,.95,PI],[.6,.95,PI],[-.6,-.95,0],[.6,-.95,0],[1.45,0,-PI/2]])B.at(x,0,z,r,()=>meubles.chaise(B,'bois',false));
-    for(const[x,z]of[[-.6,.38],[.6,.38],[-.6,-.38],[.6,-.38]])B.cyl('creme',x,.782,z,.14,.12,.02,{seg:20});meubles.bougie(B,0,.77,0,.26);meubles.bougie(B,-.18,.77,.05,.18);this.vol.lampe(0,1.5,0,'#ffae58',9,8,0);this.vol.lampe(3.4,1.4,-4,'#ffae58',3,5,0);
+    for(const[x,z]of[[-.6,.38],[.6,.38],[-.6,-.38],[.6,-.38]])B.cyl('creme',x,.782,z,.14,.12,.02,{seg:20});meubles.bougie(B,0,.77,0,.26);meubles.bougie(B,-.18,.77,.05,.18);this.vol.lampe(0,1.7,0,'#ffae58',6,8,0);this.vol.lampe(3.4,1.4,-4,'#ffae58',3,5,0);
     this.noel=new Noel(this,{});
     this.iT=this.use(1.0,.95,.3,'S’approcher de la table',()=>this.choisir(),{r:2.4,on:false,murs:false});
     mot(this,-.2,.79,.45,0,'La dernière page','Ma Louise,\n\nj’ai promis ta place quand tu avais deux ans, pour qu’elle ne la prenne pas ce soir-là. La promesse court toujours.\n\nTu peux me laisser la lui payer. Tu peux la payer toi-même. Ou tu peux faire ce qu’aucun de nous n’a osé : lui mettre son couvert, et l’inviter de bon cœur. Mais elle saura si tu as été chiche ce soir.','Augustine',{plat:true,fn:()=>{this.lu=1;this.iT.on=true;G.objectif('Choisir, à la table de ma grand-mère',[0,1.5])}})}

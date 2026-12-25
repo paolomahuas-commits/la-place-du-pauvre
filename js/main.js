@@ -18,6 +18,7 @@ import {ZoneVial,ZoneAuberge} from './zones/maisons.js';
 import {ZoneEglise,ZoneReveillon} from './zones/eglise.js';
 import {ZoneEcole,ZoneCimetiere} from './zones/dehors.js';
 import {PH} from './vrais.js';
+import {chargeCiel} from './ciel.js';
 const $=i=>document.getElementById(i),c01=x=>Math.max(0,Math.min(1,x)),par=new URLSearchParams(location.search);
 const CLO='pauvre-options';
 const ZONES={menu:ZoneMenu,place:ZonePlace,vial:ZoneVial,auberge:ZoneAuberge,ecole:ZoneEcole,cimetiere:ZoneCimetiere,eglise:ZoneEglise,reveillon:ZoneReveillon},NEUF={};
@@ -115,7 +116,7 @@ const plein=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else
 const MODELES=['convive',...PH.map(n=>'ph_'+n)];
 async function lance(){Q.niveau=par.get('q')||G.opt.qualite;const M=G.M=new Moteur(cv);if(par.has('dpr'))M.dpr=+par.get('dpr');const ui=G.ui=new UI(G);const S=G.S=new Son();S.volume=G.opt.vol;S.surJoue=(n,o)=>ui.son(n,o);G.J=new Joueur(G);G.touches=new Touches(G);G.indices=new Indices(G);G.reglages=new Reglages(G);G.manette=new Manette(G);if(par.has('langue'))G.opt.langue=par.get('langue');G.applique();ui.drapeaux();G.taille();addEventListener('resize',()=>G.taille());
   let a=0,b=0;const pr=()=>ui.prog(a*.6+b*.4);const polices=Promise.race([Promise.all(['40px "IM Fell DW Pica"','italic 40px "IM Fell DW Pica"','40px "Reenie Beanie"','40px Spectral'].map(p=>document.fonts.load(p,'Éàé').catch(()=>{}))),new Promise(r=>setTimeout(r,6000))]); // les textes peints dans le décor en ont besoin avant la construction
-  dessineJaquettes();await Promise.all([polices,charge(MODELES,v=>{a=v;pr()}),S.charge(v=>{b=v;pr()})]);
+  dessineJaquettes();await Promise.all([polices,chargeCiel(),charge(MODELES,v=>{a=v;pr()}),S.charge(v=>{b=v;pr()})]);
   S.mixe(G.opt);$('chargement').classList.remove('vis');G.parties.surChange=()=>{if(G.mode==='menu')ui.accueil()};G.parties.relie(r=>{if(r&&!lis(CLO)){Object.assign(G.opt,options(r));G.applique()}});
   if(par.has('zone')){G.J.aLampe=par.get('lampe')!=='0';if(par.has('etat'))Object.assign(G.etat,JSON.parse(par.get('etat')));G.sauvegarde={z:par.get('zone'),e:+par.get('etape')||0,etat:{...G.etat}};await G.charger(par.get('zone'),+par.get('etape')||0)}else{G.mode='menu';await G.charger('menu',0);ui.accueil();ui.montre('menu',true)}
   G.pretJeu=true;if(par.has('manuel'))return;let av=performance.now(),moy=16,nI=0,tI=0;const boucle=n=>{requestAnimationFrame(boucle);if(G.opt.ips&&n-av<1000/G.opt.ips-2)return;const dt=Math.max(0,Math.min(.05,(n-av)/1000));if(G.opt.compteur){nI++;if(n-tI>500){ui.ips(Math.round(nI*1000/(n-tI)));nI=0;tI=n}}moy+=(Math.min(120,n-av)-moy)*.02;av=n;adapte(n,moy);G.manette.maj(dt);if(G.mode!=='pause'&&G.mode!=='lecture')G.pas(dt);if(G.enVoyage&&M.fx.noir<=0)return;M.rendre(G.Z.scene,G.temps);G.msMoy=moy};requestAnimationFrame(boucle)}

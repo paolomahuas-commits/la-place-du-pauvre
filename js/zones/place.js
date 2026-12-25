@@ -4,6 +4,7 @@ import {Zone} from '../zone.js';
 import {seme,alea,meubles,ecrit,sapins,lisiere} from '../construire.js';
 import {panneau} from '../objets.js';
 import {Noel} from '../convive.js';
+import {halo,branches,sapinNoel,glacons,traces,vitrail,brume,arbreMort,tasBois} from '../decor.js';
 import {V,PI,mot,prend,FORMES,dehors,maison,lanterne,ronde,troisCoups,sac} from '../village.js';
 export function village(Z){const B=Z.B;seme(1969);dehors(Z,[-22,-20,22,20]);Z.centre=V(0,2,7);Z.drone=.2;Z.expo=1.75;
   B.box('neige',0,-.12,0,52,.24,48,{duv:0,var:0,ech:4});
@@ -11,7 +12,15 @@ export function village(Z){const B=Z.B;seme(1969);dehors(Z,[-22,-20,22,20]);Z.ce
   maison(Z,-15,-14,0,8,6,5.4,{px:1.2,allume:1});maison(Z,-19,-3,PI/2,9,5,5.0,{allume:.2});maison(Z,-19,8,PI/2,8,5,4.6,{allume:0});
   maison(Z,12,-15,0,7,6,5.2,{allume:.3});maison(Z,19,-4,-PI/2,8,5,5.2,{allume:.2});maison(Z,-9,18,PI,8,5,4.8,{allume:.25});maison(Z,9,18,PI,8,5,5.0,{allume:.1});
   // l'église au nord
-  B.at(0,0,-19,0,()=>{B.box('pierre',0,3.6,0,9,7.2,5,{duv:0});B.col(0,3.6,0,9,7.2,5);B.box('pierre',0,8,.6,3.6,9,3.6);B.add(new T.ConeGeometry(3,4.5,4),'planches',{y:14.6,z:.6,ry:PI/4});B.add(new T.ConeGeometry(2.2,2.2,4),'neige',{y:16,z:.6,ry:PI/4});B.cyl('creme',0,10.4,2.45,.8,.8,.08,{seg:28,rx:PI/2});B.box('fonte',0,10.65,2.52,.05,.55,.03);B.box('fonte',.2,10.4,2.52,.4,.05,.03);B.box('bois',0,1.5,2.53,2.2,3.0,.1);B.box('bougie',0,4.9,2.53,.9,1.4,.06,{var:0})});Z.vol.lampe(0,4.9,-15.6,'#ff9a50',4,8,0);
+  B.at(0,0,-19,0,()=>{B.box('pierre',0,3.6,0,9,7.2,5,{duv:0});B.col(0,3.6,0,9,7.2,5);B.box('pierre',0,8,.6,3.6,9,3.6);B.add(new T.ConeGeometry(3,4.5,4),'planches',{y:14.6,z:.6,ry:PI/4});B.add(new T.ConeGeometry(2.2,2.2,4),'neige',{y:16,z:.6,ry:PI/4});B.cyl('creme',0,10.4,2.45,.8,.8,.08,{seg:28,rx:PI/2});B.box('fonte',0,10.65,2.52,.05,.55,.03);B.box('fonte',.2,10.4,2.52,.4,.05,.03);B.box('bois',0,1.5,2.53,2.2,3.0,.1);for(const s of[-1,1]){B.box('planches',s*2.45,8.35,0,5.45,.16,5.4,{rz:-s*.43});B.box('neige',s*2.45,8.51,0,5.4,.16,5.35,{rz:-s*.43})}{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([-4.5,7.2,2.5,4.5,7.2,2.5,0,9.35,2.5],3));g.setAttribute('uv',new T.Float32BufferAttribute([0,0,4,0,2,1],2));g.computeVertexNormals();B.add(g,'pierre',{})}for(const s of[-1,1]){B.box('pierre',s*4.65,2.6,2.6,.5,5.2,.6,{bis:.05});B.box('neige',s*4.65,5.28,2.6,.56,.14,.66,{bis:.05})}B.box('pierre',0,3.15,2.6,2.7,.3,.34,{bis:.04});B.box('neige',0,3.36,2.6,2.75,.14,.4,{bis:.06})});Z.vol.lampe(0,4.9,-15.6,'#ff9a50',4,8,0);
+  halo(Z,0,10.4,-16.4,'#fff0c0',2.2,.3);glacons(B,-4.4,4.4,7.2,-16.45);
+  for(const x of[-2.9,2.9])vitrail(Z,x,3.4,-16.44,0,.9,2.6,x>0?11:23);vitrail(Z,0,5.0,-16.44,0,1.5,2.3,7);Z.vol.lampe(-3,2.5,-15,'#c06a60',2.5,7,0);Z.vol.lampe(3,2.5,-15,'#6a86d0',2.5,7,0);Z.vol.lampe(0,8.5,-13,'#8fa6d8',5,11,0);
+  for(const x of[-1.7,1.7]){B.cyl('fonte',x,.7,-16.2,.04,.07,1.4,{seg:8});B.box('bougie',x,1.52,-16.2,.16,.24,.16,{var:0});halo(Z,x,1.55,-16.1,'#ffb050',1.6,.6);Z.vol.lampe(x,1.6,-15.9,'#ffa040',2.4,5,0)}
+  brume(Z,[-20,-16,20,19],18);for(const[x,z,h]of[[-12.5,3,4.6],[12,-9,5],[-11,-16,3.6]])arbreMort(Z,x,z,h);tasBois(Z,-15.6,3.5,PI/2);tasBois(Z,15.2,-9,-PI/2);
+  sapinNoel(Z,-3.6,3.4,3.4);branches(Z,-1.7,.78,0,1.7,.78,0,{arc:1,f:.05});
+  // des traces de pas, des murets
+  traces(Z,0,17,0,-9);traces(Z,3,8,14,8.5);traces(Z,-2,-1,-13,-10.5);
+  for(const[x,z,l,p]of[[-12,-18,8,.4],[20.8,3,.4,6],[-21,-14,.4,8],[20,15,.4,8]]){B.box('pierre',x,.45,z,l,.9,p,{col:true});B.box('neige',x,.95,z,l+.1,.14,p+.1,{bis:.05})}
   // fontaine, crèche, lanternes
   B.cyl('pierre',0,.35,0,1.7,1.7,.7,{seg:24,col:true});B.cyl('neige',0,.73,0,1.55,1.4,.1,{seg:24});B.cyl('pierre',0,1.2,0,.22,.3,1.6,{seg:12});B.cyl('pierre',0,2.05,0,.55,.3,.18,{seg:16});B.cyl('neige',0,2.18,0,.5,.2,.12,{seg:16});
   lanterne(Z,-5,6);lanterne(Z,6,-6);lanterne(Z,-9,-8,{i:6});lanterne(Z,11,8,{i:5});

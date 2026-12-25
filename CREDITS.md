@@ -6,3 +6,7 @@
   Modèle : la chaise `assets/models/ph_painted_wooden_chair_01.glb`, allégée pour le navigateur.
 - Moteur 3D : [three.js](https://threejs.org), licence MIT (voir `lib/LICENSE-three.txt`).
 - Polices : IM Fell DW Pica, Reenie Beanie et Spectral (licence SIL Open Font License 1.1, texte dans `assets/polices/OFL.txt`).
+
+Ciel :
+- Lune : carte lunaire fournie avec [globe.gl](https://github.com/vasturiano/globe.gl), licence MIT (voir `lib/LICENSE-globe.gl.txt`).
+- Étoiles : 5 044 étoiles réelles du catalogue XHIP, d'après les données de [d3-celestial](https://github.com/ofrohn/d3-celestial), licence BSD à 3 clauses, © 2015 Olaf Frohn (voir `lib/LICENSE-d3-celestial.txt`).

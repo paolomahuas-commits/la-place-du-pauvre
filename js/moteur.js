@@ -86,7 +86,7 @@ export function mat(n){if(MATS[n])return MATS[n];
   if(!D[n])throw Error('matériau inconnu '+n);const m=D[n]();m.name=n;return MATS[n]=m}
 const mv=(e,o)=>habille(new T.MeshPhysicalMaterial({vertexColors:true,...e}),o),ms=(e,o)=>habille(new T.MeshStandardMaterial({vertexColors:true,...e}),o||{});
 export const matModele={
-  noel_velours:mv({roughness:.92,color:new T.Color(.74,.74,.72),sheen:.3,sheenColor:new T.Color(.12,.13,.16),sheenRoughness:.5},{tri:'velours',triE:5.5,triF:.9}),
+  noel_velours:mv({roughness:.92,color:new T.Color(.74,.74,.72),sheen:.3,sheenColor:new T.Color(.12,.13,.16),sheenRoughness:.5},{tri:'tissu',triE:4.5,triF:1.3}),
   noel_peau:mv({roughness:.50,color:new T.Color(.82,.84,.84),clearcoat:.12,clearcoatRoughness:.35},{tri:'cuir',triE:7,triF:.62,sss:1}),noel_cuir:ms({roughness:.46},{tri:'cuir',triE:4,triF:.8}),noel_dents:ms({roughness:.26},{}),noel_oeil:ms({roughness:.03},{}),noel_laiton:ms({roughness:.42,metalness:.9},{tri:'metal',triE:4,triF:.5}),noel_fourrure:ms({roughness:1},{tri:'peluche',triE:6,triF:1}),
   noel_poil:(()=>{const m=ms({side:T.DoubleSide,alphaTest:.34,roughness:.82},{});const t=texture('poils.png',true,false);t.flipY=false;t.anisotropy=8;m.map=t;m.alphaToCoverage=true;return m})(),
   heros:ms({roughness:.93},{tri:'laine',triE:9,triF:.5}),heros_peau:ms({roughness:.58},{sss:1}),heros_oeil:ms({roughness:.10},{}),mannequin:ms({roughness:.34},{}),mannequin_tissu:ms({roughness:.9},{tri:'laine',triE:7,triF:.6}),peluche:ms({roughness:1},{tri:'peluche',triE:3,triF:1.1}),objets:ms({roughness:.8},{}),porcelaine:ms({roughness:.14},{}),velours_trone:mv({roughness:.85,sheen:.5,sheenColor:new T.Color(.5,.04,.05),sheenRoughness:.45,color:0xffffff},{tri:'velours',triE:5,triF:.8})};

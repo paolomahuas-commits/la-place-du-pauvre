@@ -4,6 +4,7 @@ import {Zone} from '../zone.js';
 import {seme,alea,meubles,ecrit,fenetre,sapins,lisiere} from '../construire.js';
 import {deco,panneau} from '../objets.js';
 import {Noel} from '../convive.js';
+import {halo,branches,tableau,sapinNoel,glacons,carreaux,rayon,lustre,tapis,brume,arbreMort} from '../decor.js';
 import {V,PI,mot,prend,FORMES,ronde,troisCoups,sac,dehors,lanterne} from '../village.js';
 const CODE=[3,6,2,4];
 function dessin(Z,x,y,z,ry,qui,dessine){ecrit(Z,x,y,z,ry,.9,.68,(g,w,h)=>{g.fillStyle='#e6dabd';g.fillRect(0,0,w,h);g.strokeStyle=g.fillStyle='#2b2018';g.lineWidth=w*.008;g.lineCap='round';dessine(g,w,h);g.font=`${h*.09}px "Reenie Beanie",cursive`;g.textAlign='right';g.fillText(qui,w*.95,h*.95)},{plein:true,r:.85,res:640})}
@@ -11,7 +12,11 @@ export class ZoneEcole extends Zone{
   async construit(){const G=this.G,E=G.etat,B=this.B,H=3.4;seme(33);this.interieur([-9.2,-.2,-7.2,9.2,H+.2,7.2],{dens:.022,brume:0x040508,pas:.6,pous:.5});this.bornes=[-9,-7,9,7];this.centre=V(0,1.6,0);this.surface=()=>'bois';this.expo=1.6;
     B.box('parquet',0,-.06,0,18,.12,14,{duv:0,var:0});deco.salle(B,-9,-7,9,7,H,{mur:'papier_vert',bas:1.1,plafond:true,corniche:false,sol:false});
     B.mur('boiserie',4,-7,4,7,H,.16,{trous:[{d:4,l:1.4,b:0,h:2.3},{d:11,l:1.4,b:0,h:2.3}]});
-    for(const x of[-6,-2,2]){fenetre(B,x,2,6.86,1.3,1.5,PI,{neige:false});this.vol.lampe(x,2.6,5.8,'#6a86d0',2.4,7,0)}fenetre(B,8.86,2,0,1.2,1.4,-PI/2,{neige:false});this.vol.lampe(8,2.4,0,'#6a86d0',2,6,0);
+    for(const x of[-6,-2,2]){fenetre(B,x,2,6.86,1.3,1.5,PI,{neige:false});carreaux(this,x,2,6.86,PI,1.3,1.5);rayon(this,x,2.3,6.7,x,0,4,1.1,'#7a98e0',.12);this.vol.lampe(x,2.6,5.8,'#6a86d0',2.4,7,0)}fenetre(B,8.86,2,0,1.2,1.4,-PI/2,{neige:false});carreaux(this,8.86,2,0,-PI/2,1.2,1.4);this.vol.lampe(8,2.4,0,'#6a86d0',2,6,0);
+    branches(this,-9,2.9,-6.82,4,2.9,-6.82,{arc:6,f:.18});sapinNoel(this,3.2,-6,2.1);halo(this,-3,1.02,-5,'#ffb050',1,.6);for(const x of[-6,-4.4,.9,2.4])tableau(this,x,2.55,6.86,PI,.5,.4);
+    lustre(this,-2.3,2.6,-2.5);lustre(this,-2.3,2.6,2.5);this.vol.lampe(6.5,2.4,0,'#ffa850',2.2,6,0);tapis(this,6.5,0,2.2,3.2,'#2a3a2a');
+    // des cahiers oubliés sur les pupitres
+    for(const[x,z]of[[-6,-2],[-1.2,-2],[1.4,0],[-3.8,2],[-6,0]]){B.box('creme',x+alea(-.15,.15),.714,z,.19,.012,.25,{ry:alea(-.5,.5),var:0});B.box('tissu',x+.28,.714,z+.08,.14,.01,.2,{ry:alea(-.6,.6),teinte:'#5a2a22'})}
     // le tableau, le bureau, les pupitres
     ecrit(this,-2.5,1.9,-6.86,0,3.6,1.4,(g,w,h)=>{g.fillStyle='#16241c';g.fillRect(0,0,w,h);g.fillStyle='#d8d8cc';g.textAlign='center';g.font=`${h*.14}px "Reenie Beanie",cursive`;g.fillText('Mercredi 24 décembre 1969',w/2,h*.2);g.fillText('Ce que j’ai vu à la fenêtre.',w/2,h*.45);g.fillText('Comptez : la porte, la table,',w/2,h*.68);g.fillText('les flammes, les arbres.',w/2,h*.86)},{plein:true,res:900});
     B.at(-2.5,0,-5,0,()=>meubles.table(B,1.6,.8));meubles.bougie(B,-3,.77,-5,.18);this.vol.lampe(-3,1.4,-4.8,'#ffb466',5,7,0);
@@ -46,10 +51,14 @@ export class ZoneCimetiere extends Zone{
     B.box('neige',0,-.12,0,34,.24,34,{duv:0,var:0,ech:4});
     for(let i=-13;i<=13;i+=2.6)for(const[x,z,l,p]of[[i,-13.4,2.6,.4],[i,13.4,2.6,.4],[-13.4,i,.4,2.6],[13.4,i,.4,2.6]]){B.box('pierre',x,.8,z,l,1.6,p,{col:true});B.box('neige',x,1.65,z,l,.12,p+.1)}
     const S=[];for(let i=0;i<34;i++){const a=i/34*6.283+alea(.15),r=alea(17,23);S.push({x:Math.cos(a)*r,y:0,z:Math.sin(a)*r,h:alea(5,10),col:false})}sapins(this,S);lisiere(this,0,0,27,40,110,9,18);
+    brume(this,[-12,-12,12,12],22);for(const[x,z,h]of[[-11.6,3,5],[11.4,6,4.4],[9.5,-11.5,5.5],[-3,-11.8,4]])arbreMort(this,x,z,h);
+    // des croix de fer et de bois, les grilles de la porte
+    for(const[x,z]of[[-10,-2],[-10,.6],[3,1.5],[10,-1],[10,1.8],[-4,-7],[5,10],[-5.5,9]]){const fer=alea()<.5,m=fer?'fonte':'bois',h=alea(.8,1.15),rz=alea(-.12,.12);B.box(m,x,h/2,z,.08,h,.07,{rz});B.box(m,x-rz*h*.72,h*.72,z,.5,.08,.06,{rz});B.box('neige',x-rz*h*.75,h*.72+.065,z,.5,.05,.09,{rz,bis:.02});B.box('neige',x,.06,z+.6,.7,.12,1.1,{bis:.05});B.col(x,h/2,z,.4,h,.15,0,{vue:false})}
+    for(let x=-1.15;x<=1.16;x+=.19){B.cyl('fonte',x,1.15,13.05,.018,.018,2.3,{seg:6});B.add(new T.ConeGeometry(.04,.14,5),'fonte',{x,y:2.37,z:13.05})}for(const s of[-1,1]){B.box('pierre',s*1.5,1.35,13.1,.5,2.7,.5,{bis:.05});B.box('neige',s*1.5,2.76,13.1,.56,.14,.56,{bis:.06})}
     this.n=0;this.veilleuses={};
     for(const[nom,ne,mort,x,z]of TOMBES){B.box('pierre',x,.62,z,.9,1.24,.18,{bis:.04});B.box('neige',x,1.28,z,.94,.09,.22);B.box('neige',x,.08,z+.75,.9,.16,1.3,{bis:.07});B.col(x,.6,z,.9,1.24,.2);
       ecrit(this,x,.78,z+.1,0,.74,.6,(g,w,h)=>{g.fillStyle='#6f7072';g.fillRect(0,0,w,h);g.fillStyle='#14161a';g.textAlign='center';g.font=`${h*.17}px "IM Fell DW Pica",serif`;g.fillText(nom,w/2,h*.34);g.fillText(ne+' — '+mort,w/2,h*.62);g.font=`${h*.2}px serif`;g.fillText('✝',w/2,h*.88)},{plein:true,r:.9});
-      B.cyl('laiton',x+.56,.2,z+.3,.07,.08,.4,{seg:10});const g=new T.Group();this.racine.add(g);const f=new T.Mesh(new T.SphereGeometry(.035,8,8),new T.MeshBasicMaterial({color:new T.Color(3,1.6,.5)}));f.scale.y=1.8;f.position.set(x+.56,.47,z+.3);g.add(f);const l=new T.PointLight(0xff9a40,1.6,4.5,2);l.position.set(x+.56,.6,z+.45);g.add(l);g.visible=false;this.veilleuses[nom]=g;
+      B.cyl('laiton',x+.56,.2,z+.3,.07,.08,.4,{seg:10});const g=new T.Group();this.racine.add(g);const f=new T.Mesh(new T.SphereGeometry(.035,8,8),new T.MeshBasicMaterial({color:new T.Color(3,1.6,.5)}));f.scale.y=1.8;f.position.set(x+.56,.47,z+.3);g.add(f);g.add(halo(this,x+.56,.48,z+.32,'#ff9a40',1.1,.7));const l=new T.PointLight(0xff9a40,1.6,4.5,2);l.position.set(x+.56,.6,z+.45);g.add(l);g.visible=false;this.veilleuses[nom]=g;
       this.use(x+.56,.45,z+.3,'Allumer la veilleuse',()=>this.allume(nom),{r:2.0})}
     lanterne(this,-2.6,9.4,{i:7});B.box('bois',.6,.5,9.56,.09,1.0,.07);B.box('planches',.6,1.1,9.56,.34,.4,.05);lanterne(this,0,-1,{i:5,c:'#8aa0d8'});
     // la chapelle funéraire et son caveau
