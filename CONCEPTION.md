@@ -8,12 +8,12 @@ Elle : la Convive. Très haute, drapée dans une nappe, voile de cheveux gris, d
 ## Règles
 1. Trois coups : ne pas ouvrir.
 2. Un couvert mis (assiette, pain, chandelle) : elle s'y assoit et mange. On gagne du temps. Puis elle repart.
-3. Sous une table ou dans un lit, les yeux fermés, immobile : elle ne prend pas qui ne la regarde pas.
+3. La chandelle du voyageur : allumée loin de soi, elle l'attire ; elle s'y chauffe en croyant qu'on l'attend. La lampe braquée sur elle, une course toute proche ou un contact la détrompent.
 4. La cloche de l'église : elle s'arrête tant que ça sonne.
 
 ## Chapitres (environ 35 min)
 1. La place : trouver une maison ouverte ; trois coups ; la clé de l'école ; première apparition au bout de la rue.
-2. La maison Vial : mettre le couvert pour la première fois (pain, assiette, chandelle) ; se cacher.
+2. La maison Vial : mettre le couvert pour la première fois (pain, assiette, chandelle) ; la laisser manger.
 3. L'auberge : trois couverts à dresser pendant sa ronde pour ouvrir le passage (l'aubergiste, sa montre, son registre : qui a voté).
 4. L'église : la crèche, la corde de la cloche, les trois poids du clocher ; découverte : Louise a voté aussi, enfant, en 1952 ? Non : sa mère lui a laissé la place.
 5. Le dernier réveillon : chez la grand-mère ; choisir de lui donner sa place, de mettre le couvert, ou de refuser.

@@ -2,10 +2,10 @@
 export const LISTE=[
 ['place',/car|village/,'Les fenêtres allumées sont celles de la mairie et de la maison Vial.','Le panneau d’affichage de la mairie, à gauche de la fontaine, se lit avec {E}.'],
 ['place',/clé/,'Les Vial cachaient leur clé dehors. Un mot près de leur porte le dit.','La clé est dans la crèche de la place, derrière la fontaine.'],
-['place',/cacher|abri/,'La grange est ouverte, à l’est de la place.','Approchez-vous du foin dans la grange et appuyez sur {E}.'],
+['place',/chandelle/,'Une chandelle attend devant la grange, à l’est de la place.','Allumez-la avec {E}, puis éloignez-vous sans l’éclairer, elle.'],
 ['place',/Entrer/,'La maison Vial est au nord-ouest, fenêtres allumées.','La porte s’ouvre avec {E}.'],
 ['vial',/couvert|Trouver/,'Il faut une assiette, du pain et une chandelle allumée.','L’assiette est dans le buffet, le pain dans la huche de la cuisine, les allumettes sur la cheminée.'],
-['vial',/cacher/,'Un lit peut servir d’abri.','Le lit est dans la chambre, à droite. Puis gardez les yeux fermés avec {Espace}.'],
+['vial',/laisser/,'Tant qu’elle mange, elle ne prend personne.','Attendez qu’elle soit assise à la table.'],
 ['vial',/clé de l’auberge|Sortir/,'La clé pend près de la porte, au tableau.','Prenez la clé, puis ouvrez la porte d’entrée.'],
 ['auberge',/pains/,'Trois pains sont cachés : cuisine, cellier, chambre.','Un couvert posé sur une table attire la Convive et vous laisse passer.'],
 ['auberge',/couverts|tables/,'Les trois tables dressées sont dans la salle. Il faut un pain pour chacune.','Posez un pain sur chaque table, avec {E}. Elle s’y assoira : profitez-en.'],

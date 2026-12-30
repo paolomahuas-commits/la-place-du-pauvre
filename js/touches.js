@@ -1,7 +1,7 @@
 // Touches : chaque action a une touche d'origine (le code interne du jeu) et une touche choisie par le joueur.
 import {lis,ecris} from './parties.js';
 import {tr,langue} from './langue.js';
-export const ACTIONS={av:['Avancer','KeyW'],re:['Reculer','KeyS'],ga:['Aller à gauche','KeyA'],dr:['Aller à droite','KeyD'],co:['Courir','ShiftLeft'],ag:['Agir, lire, ouvrir, s’allonger','KeyE'],la:['Allumer ou éteindre la lampe','KeyF'],ye:['Fermer les yeux, une fois couché','Space'],ob:['Revoir l’objectif','Tab'],in:['Demander un indice','KeyH'],li:['Relire les règles','KeyL'],pa:['Mettre en pause','KeyP']};
+export const ACTIONS={av:['Avancer','KeyW'],re:['Reculer','KeyS'],ga:['Aller à gauche','KeyA'],dr:['Aller à droite','KeyD'],co:['Courir','ShiftLeft'],ag:['Agir, lire, ouvrir, allumer','KeyE'],la:['Allumer ou éteindre la lampe','KeyF'],ob:['Revoir l’objectif','Tab'],in:['Demander un indice','KeyH'],li:['Relire les règles','KeyL'],pa:['Mettre en pause','KeyP']};
 const AZERTY={KeyQ:'A',KeyW:'Z',KeyA:'Q',KeyZ:'W',KeyM:',',Semicolon:'M',Comma:';',Digit1:'&',Digit2:'É',Digit3:'"',Digit4:'’',Digit5:'(',Digit6:'-',Digit7:'È',Digit8:'_',Digit9:'Ç',Digit0:'À'};
 const FIXES={Space:'Espace',ShiftLeft:'Maj',ShiftRight:'Maj droite',ControlLeft:'Ctrl',ControlRight:'Ctrl droite',Tab:'Tab',Enter:'Entrée',CapsLock:'Verr. Maj',Backspace:'Effacer',ArrowUp:'Haut',ArrowDown:'Bas',ArrowLeft:'Gauche',ArrowRight:'Droite',NumpadEnter:'Entrée (pavé)'};
 const vues=lis('pauvre-clavier')||{};

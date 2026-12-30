@@ -20,14 +20,14 @@ import {LISTE} from './aides.js';
 export class Indices{
   constructor(G){this.G=G;this.temps={};this.niv={};this.cle='';this.att=0}
   // un nouvel objectif ou un objet trouvé remet le compteur à zéro ; une capture ou une étoile filante, non
-  maj(dt){const G=this.G,E=G.etat,J=G.J;if(!G.but||G.nomZ==='menu'||G.nomZ==='epilogue'||G.enVoyage||G.enCapture)return;const p=Object.keys(E).filter(k=>!/^[fb]_|argent|buches|bordes|couche|[vV]u/.test(k)).length,c=G.nomZ+'|'+G.but+'|'+p;if(c!==this.cle){this.cle=c;this.att=0}const t=this.temps[c]=(this.temps[c]||0)+dt,n=this.niv[c]||0,o=G.opt.indices;this.att-=dt;
+  maj(dt){const G=this.G,E=G.etat,J=G.J;if(!G.but||G.nomZ==='menu'||G.nomZ==='epilogue'||G.enVoyage||G.enCapture)return;const p=Object.keys(E).filter(k=>!/^[fb]_|argent|buches|bordes|chauffe|veille|[vV]u/.test(k)).length,c=G.nomZ+'|'+G.but+'|'+p;if(c!==this.cle){this.cle=c;this.att=0}const t=this.temps[c]=(this.temps[c]||0)+dt,n=this.niv[c]||0,o=G.opt.indices;this.att-=dt;
     if(!this.dit&&t>150&&o&&this.calme()){this.dit=true;G.ui.aide('H','demander un indice si vous êtes bloqué',8)}
     if(!o||n>2||this.att>0)return;if(t>o*60*(1+n*.5)&&this.calme())this.donne(n+1)}
-  calme(){const G=this.G,J=G.J,C=G.Z.col;return!J.cacheE&&!J.fige&&J.yeux<.2&&!G._dit&&!G._dits.length&&G.peur<.5&&(!C||C.etat==='absent'||C.dist()>9&&C.etat!=='poursuite')}
+  calme(){const G=this.G,J=G.J,C=G.Z.col;return!J.fige&&!G._dit&&!G._dits.length&&G.peur<.5&&(!C||C.etat==='absent'||C.dist()>9&&C.etat!=='poursuite')}
   // touche d'indice : le suivant, tout de suite
   demande(){const G=this.G;if(G.mode!=='jeu'||G.enVoyage||G.enCapture||this.tD>G.temps)return;this.tD=G.temps+1.2;if(!G.but||!this.trouve()){G.ui.rappel();return}this.donne(Math.min(3,(this.niv[this.cle]||0)+1))}
   trouve(){const G=this.G;return LISTE.find(l=>l[0]===G.nomZ&&l[1].test(G.but))}
-  but(){const G=this.G,Z=G.Z,J=G.J;if(/allonger/.test(G.but||'')){let b=null,d=1e9;for(const c of Z.caches){if(Math.abs(c.dedans.y-J.p.y)>1.2)continue;const k=Math.hypot(c.p.x-J.p.x,c.p.z-J.p.z);if(k<d){d=k;b=c}}return b?[b.dehors.x,b.dehors.z,b.dedans.y]:null}const c=typeof G.cible==='function'?G.cible():G.cible;return c&&Math.hypot(c[0]-J.p.x,c[1]-J.p.z)>.3?c:null}
+  but(){const G=this.G,Z=G.Z,J=G.J;const c=typeof G.cible==='function'?G.cible():G.cible;return c&&Math.hypot(c[0]-J.p.x,c[1]-J.p.z)>.3?c:null}
   donne(n){const G=this.G,l=this.trouve();this.niv[this.cle]=n;this.att=20;if(!l)return;const x=l[Math.min(n,2)+1];let t=tr(typeof x==='function'?x(G.etat):x);
     if(n>2){const b=this.but();if(b){const a=G.Z.montreChemin(b);G.repere(26,true);t+=' '+tr(a?'Suivez les petites empreintes et le repère blanc.':'Suivez le repère blanc.')}}
     G.ui.indice(t.replace(/\{(\w+)\}/g,(_,k)=>G.tk(k)),n);G.S.joue('papier',{v:.35,r:1.25})}

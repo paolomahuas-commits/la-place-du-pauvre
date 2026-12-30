@@ -7,16 +7,14 @@ await p.goto(`http://localhost:${srv.address().port}/index.html?manuel&test&dpr=
 const choix=+(process.env.CHOIX??2),piege=+(process.env.PIEGE??0);
 const res=await p.evaluate(async({choix,piege})=>{const G=window.G,J=G.J,L=[];G.triche=!piege;G.choix=async()=>choix;G.lit=async()=>{};
  const pas=async()=>{G.pas(.05);for(let i=0;i<4;i++)await 0};
- const jusqua=async(f,s,nom)=>{for(let i=0;i<s*20;i++){if(f())return true;await pas();if(i%10==9)await new Promise(r=>setTimeout(r,nom.startsWith('chez')||nom==='auberge'||nom==='église'||nom==='réveillon'?150:0))}const N=G.Z.col;throw Error('bloqué : '+nom+' | '+G.nomZ+' | but='+G.but+' | elle='+(N&&[N.etat,N.ph,N.p.x.toFixed(1),N.p.z.toFixed(1)])+' | joueur='+[J.p.x.toFixed(1),J.p.z.toFixed(1),!!J.cacheE])};
+ const jusqua=async(f,s,nom)=>{for(let i=0;i<s*20;i++){if(f())return true;await pas();if(i%10==9)await new Promise(r=>setTimeout(r,nom.startsWith('chez')||nom==='auberge'||nom==='église'||nom==='réveillon'?150:0))}const N=G.Z.col;throw Error('bloqué : '+nom+' | '+G.nomZ+' | but='+G.but+' | elle='+(N&&[N.etat,N.ph,N.p.x.toFixed(1),N.p.z.toFixed(1)])+' | joueur='+[J.p.x.toFixed(1),J.p.z.toFixed(1)])};
  const dur=()=>Math.round(G.temps);const note=t=>L.push(dur()+' s '+t);
  const agir=async(re,x,z)=>{const txt=e=>typeof e.txt==='function'?e.txt():e.txt;const e=G.Z.inter.find(e=>e.on&&re.test(txt(e))&&(x===undefined||Math.hypot(e.p.x-x,e.p.z-z)<.8));if(!e)throw Error('interaction absente : '+re+' dans '+G.nomZ+' ; présentes : '+G.Z.inter.filter(e=>e.on).map(txt).join(' / '));note(txt(e));e.fn(e);for(let i=0;i<30;i++)await pas()};
- const cacher=async c=>{await jusqua(()=>!J.fige,20,'libre');J.pose(c.dehors.x,c.dehors.z,0);G.J.cache(c);J.forceYeux=true};
- const sortir=async()=>{J.forceYeux=false;J.sort();await jusqua(()=>!J.cacheE,5,'sortie')};
  const tousCouverts=()=>G.Z.couverts.filter(c=>c.servi).length;
  try{await jusqua(()=>G.pretJeu,5,'prêt');for(let i=0;i<60;i++)await pas();
-  await agir(/clé sous/);await jusqua(()=>G.Z.noel.etat!=='absent',20,'apparition');await jusqua(()=>G.Z.noel.danger,20,'ronde');await cacher(G.Z.foin);await jusqua(()=>G.Z.noel.etat==='borde',90,'elle vient voir');await jusqua(()=>G.Z.noel.etat==='absent',120,'elle repart');await sortir();await agir(/Entrer chez/);
+  await agir(/clé sous/);await jusqua(()=>G.Z.noel.etat!=='absent',20,'apparition');await jusqua(()=>G.Z.noel.danger,20,'ronde');await agir(/chandelle/,11.6,8.6);await jusqua(()=>G.Z.noel.etat==='attiree'&&G.Z.noel.ph==='chauffe',60,'elle se réchauffe');note('elle se réchauffe');await jusqua(()=>G.Z.noel.etat==='absent',120,'elle repart');await agir(/Entrer chez/);
   await jusqua(()=>G.nomZ==='vial'&&!G.enVoyage,30,'chez les Vial');for(let i=0;i<40;i++)await pas();
-  await agir(/assiette/);await agir(/allumettes/);await agir(/pain/);await agir(/couvert/i);await jusqua(()=>G.Z.noel.etat!=='absent',20,'elle entre');await cacher(G.Z.lit);await jusqua(()=>G.Z.noel.etat==='attablee',90,'elle s’assoit');note('elle mange');await sortir();await agir(/clé de l’auberge/);await agir(/auberge/);
+  await agir(/assiette/);await agir(/allumettes/);await agir(/pain/);await agir(/couvert/i);await jusqua(()=>G.Z.noel.etat!=='absent',20,'elle entre');await jusqua(()=>G.Z.noel.etat==='attablee',90,'elle s’assoit');note('elle mange');await agir(/clé de l’auberge/);await agir(/auberge/);
   await jusqua(()=>G.nomZ==='auberge'&&!G.enVoyage,30,'auberge');for(let i=0;i<40;i++)await pas();
   for(let k=0;k<3;k++){await agir(/Prendre le pain/);await jusqua(()=>!G.Z.occupee,120,'table libre');const c=G.Z.couverts.find(c=>!c.servi);await agir(/couvert/i,c.x,c.z);await jusqua(()=>G.Z.noel.etat==='attablee',90,'elle s’assoit ('+k+')');await jusqua(()=>!G.Z.occupee,120,'elle finit')}
   await jusqua(()=>!G.Z.occupee,60,'fini');await agir(/registre/);await agir(/clé de l’école/);await agir(/Sortir vers/);

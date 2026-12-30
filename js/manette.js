@@ -5,7 +5,7 @@ const $=i=>document.getElementById(i);
 const MORTE=.16,ECRANS=['reglages','commandes','parties','avert','fin','pause','menu'];
 const B={A:0,B:1,X:2,Y:3,LB:4,RB:5,LT:6,RT:7,RETOUR:8,START:9,L3:10,HAUT:12,BAS:13,GAUCHE:14,DROITE:15};
 // bouton d'origine de chaque action ; le joueur peut les changer dans les réglages
-export const BOUTONS={ag:B.A,la:B.Y,ye:B.RT,co:B.LT,ob:B.X,in:B.RB,li:B.LB,pa:B.START};
+export const BOUTONS={ag:B.A,la:B.Y,co:B.LT,ob:B.X,in:B.RB,li:B.LB,pa:B.START};
 const CROIX=['Croix haut','Croix bas','Croix gauche','Croix droite'],NOMS={xbox:['A','B','X','Y','LB','RB','LT','RT','Affichage','Menu','LS','RS',...CROIX],ps:['✕','○','□','△','L1','R1','L2','R2','Create','Options','L3','R3',...CROIX]};
 // zone morte ronde, puis réponse progressive pour viser finement
 function stick(x=0,y=0){const L=Math.hypot(x,y);if(L<MORTE)return[0,0,0];const k=Math.min(1,(L-MORTE)/(.95-MORTE));return[x/L*k,y/L*k,k]}
@@ -32,21 +32,19 @@ export class Manette{
     else if(G.S.c?.state==='running')$('noteM').classList.remove('vis');
     if(this.attente){const i=o.findIndex((v,i)=>v&&!this.av[i]);this.av=o;if(i>=0)this.attente(i);return}
     if(!this.actif){this.av=o;J.stick=null;return}
-    J.stick=null;const Q=a=>neuf(this.bt(a)),l3=!Object.keys(BOUTONS).some(a=>this.bt(a)===B.L3),co=o[this.bt('co')]||l3&&o[B.L3],ye=o[this.bt('ye')];
+    J.stick=null;const Q=a=>neuf(this.bt(a)),l3=!Object.keys(BOUTONS).some(a=>this.bt(a)===B.L3),co=o[this.bt('co')]||l3&&o[B.L3];
     if(G.mode==='jeu'){
       if(Q('pa')){this.lache();G.pause()}
       else{
-        if(gk){J.stick={x:gx,z:gy};if(J.cacheE&&gk>.5&&!this.pousse)G.ui.insiste()}
+        if(gk){J.stick={x:gx,z:gy};}
         if(dk){const s=(G.opt.sensM||1)/(G.opt.sens||1);J.tourne(dx*dk*1150*dt*s,dy*dk*800*dt*s)}
         this.tient('ShiftLeft',co,G.opt.courir==='bascule',Q('co')||l3&&neuf(B.L3));
-        this.tient('Space',ye,G.opt.yeux==='bascule',Q('ye'));
         if(Q('ag'))J.agit();if(Q('la'))J.bascule();if(Q('in'))G.indices.demande();if(Q('li'))G.montreListe();
         if(Q('ob')){G.ui.rappel();const r=G.opt.repere;if(G.Z.balise&&r!=='jamais'||r==='tab')G.repere(8)}
       }
     }else{
-      // hors jeu, on relâche la course et les yeux dès que la gâchette remonte
+      // hors jeu, on relâche la course dès que le bouton remonte
       if(!co&&this.tenu.ShiftLeft){J.t.delete('ShiftLeft');delete this.tenu.ShiftLeft}
-      if(!ye&&this.tenu.Space){J.t.delete('Space');delete this.tenu.Space}
       if(G.mode==='choix'){const h=o[B.HAUT]||gy<-.6,b=o[B.BAS]||gy>.6;if(!h&&!b)this.rch=0;else if(!this.rch){this.rch=1;G.ui.choixVa(b?1:-1)}if(neuf(B.A)||Q('ag'))G.ui.choixOk()}
       else if(G.mode==='lecture'){if(Q('ag')||neuf(B.A)||neuf(B.B))G.ui.ferme();else $('feuille').scrollTop+=(dy||gy)*700*dt}
       else if(G.mode==='recit'){if(neuf(B.A))G.passe=true}

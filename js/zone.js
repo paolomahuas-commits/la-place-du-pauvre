@@ -3,9 +3,10 @@ import * as T from 'three';
 import {Bat} from './construire.js';
 import {chute,Q,U,Volume,mat} from './moteur.js';
 import {Traces} from './indices.js';
-const C4=4,MIROIRS=new Set(['marbre','lino','parquet','beton_mouille']);
+import {halo} from './decor.js';
+const V3=(x,y,z)=>new T.Vector3(x,y,z),C4=4,MIROIRS=new Set(['marbre','lino','parquet','beton_mouille']);
 export class Zone{
-  constructor(G,etape){this.G=G;this.etape=etape||0;this.scene=new T.Scene();this.racine=new T.Group();this.scene.add(this.racine);this.colliders=[];this.mobiles=[];this.plates=[];this.inter=[];this.decl=[];this.caches=[];this.bouches=[];this.maj=[];this.flammes=[];this.navs={};this.surface=()=>'pierre';this.limite=null;this.B=new Bat(this);this.scene.environment=G.M.env;this.scene.environmentIntensity=.5}
+  constructor(G,etape){this.G=G;this.etape=etape||0;this.scene=new T.Scene();this.racine=new T.Group();this.scene.add(this.racine);this.colliders=[];this.mobiles=[];this.plates=[];this.inter=[];this.decl=[];this.chandelles=[];this.seuils=[];this.bouches=[];this.maj=[];this.flammes=[];this.navs={};this.surface=()=>'pierre';this.limite=null;this.B=new Bat(this);this.scene.environment=G.M.env;this.scene.environmentIntensity=.5}
   base(){return 0}
   // éclairage d'un intérieur : presque tout vient du volume de lumière, calculé quand le lieu est construit
   interieur(b,o={}){this.boite=b;this.scene.fog=new T.FogExp2(o.brume??0x050404,o.dens??.022);this.scene.background=new T.Color(o.brume??0x050404);const h=this.hemi=new T.HemisphereLight(0xffffff,0xffffff,0);h.userData.i=0;this.scene.add(h);this.amb=o.amb||[.0035,.0034,.0042];this.vol=new Volume(b,o.pas||.7);this.vol.teinte=o.teinte;U.ambiance.value.setRGB(.012,.011,.010);this.scene.add(this.pous=chute(Math.round(Q.v.flocons*(o.pous??.45)),{taille:12,vent:[.035,-.022,.03],grain:.42,brume:.09}));this.regleNeige();this.scene.userData.solY=0;this.points=[];this.boites=null}
@@ -36,8 +37,14 @@ export class Zone{
   use(x,y,z,txt,fn,o={}){const e={p:new T.Vector3(x,y,z),txt,fn,on:true,r:o.r??1.9,...o};this.inter.push(e);return e}
   declic(x,z,r,fn,o={}){const e={x,z,r,fn,on:true,...o};this.decl.push(e);return e}
   quand(si,fn){return this.declic(0,0,1e9,fn,{si})}
-  // où se coucher : (x,y,z) l'oreiller, ry la direction des pieds ; o.cote : côté par lequel on se lève (1 droite, -1 gauche)
-  couchette(x,y,z,ry,o={}){const p=new T.Vector3(x,y,z),f=new T.Vector3(Math.sin(ry),0,Math.cos(ry)),d=new T.Vector3(f.z,0,-f.x).multiplyScalar((o.cote??1)*(o.dev??1.0)),yS=o.ys??0;const e=this.use(x+f.x*(o.mil??.9),y+.15,z+f.z*(o.mil??.9),o.txt||'S’allonger',()=>this.G.J.cache(e),{r:2.3,ang:.55,cache:true,dedans:p,ry,dehors:new T.Vector3(x+d.x+f.x*.7,yS,z+d.z+f.z*.7),flanc:new T.Vector3(x+d.x*(o.fl??1.0)+f.x*.18,yS,z+d.z*(o.fl??1.0)+f.z*.18),oeil:o.oeil??.24,avance:0,large:1.0,halo:.4,clair:1,...(o.plus||{})});this.caches.push(e);return e}
+  // la chandelle du voyageur : une veilleuse sur son guéridon. Allumée, elle attire la Convive, qui vient s'y chauffer.
+  chandelle(x,z,o={}){const G=this.G,B=this.B;B.cyl('bois',x,.012,z,.17,.16,.024,{seg:18});B.cyl('bois',x,.39,z,.03,.026,.74,{seg:10});B.cyl('bois',x,.77,z,.2,.2,.035,{seg:24});B.cyl('laiton',x,.795,z,.085,.095,.018,{seg:18});B.cyl('velours_rouge',x,.915,z,.038,.036,.23,{seg:12});B.cyl('fonte',x,1.04,z,.004,.004,.022,{seg:5});this.colliders.push({x,z,r:.2,y0:0,y1:.8,on:true,vue:false});
+    const g=new T.Group();g.visible=false;this.racine.add(g);const f=new T.Mesh(new T.SphereGeometry(.018,8,8),new T.MeshBasicMaterial({color:new T.Color(3,1.6,.5)}));f.scale.y=2.1;f.position.set(x,1.085,z);g.add(f);g.add(halo(this,x,1.09,z,'#ff9a40',.95,.7));const l=this.lampe(x,1.2,z,'#ffa850',0,7,{vacille:.18});
+    const C={x,z,allumee:false,repos:0,age:0,vue:false,
+      allume:()=>{if(C.allumee||C.repos>0)return;C.allumee=true;C.age=0;C.vue=false;g.visible=true;l.userData.i=l.intensity=3.4;C.i.on=false;G.S.joue('allumette',{p:V3(x,1,z),v:.8});G.etat.veille=1;G.evt?.('allume')},
+      eteint:(repos=20)=>{if(!C.allumee)return;C.allumee=false;C.repos=repos;g.visible=false;l.userData.i=l.intensity=0;G.S.joue('souffle_lui',{p:V3(x,1,z),v:.7,r:1.7})}};
+    C.i=this.use(x,.95,z,o.txt||'Allumer la chandelle pour elle',()=>C.allume(),{r:2.1});this.chandelles.push(C);
+    this.maj.push(dt=>{const N=this.col;if(C.allumee){C.age+=dt;if(!C.vue&&C.age>45)C.eteint(4)}else if(C.repos>0){C.repos-=dt;if(C.repos<=0)C.i.on=true}});return C}
   porte(B,x,y,z,ry,o={}){ // porte battante ; charnière au bord gauche
     const w=o.w??1.0,h=o.h??2.25,p=B.monde(x,y,z),a=B.ry+ry;const pv=new T.Group();pv.position.copy(p).add(new T.Vector3(-w/2,0,0).applyAxisAngle(new T.Vector3(0,1,0),a));pv.rotation.y=a;const b=new Bat({racine:pv,colliders:[]});const m=o.m||'laque';b.box(m,w/2,h/2,0,w-.02,h-.02,.045,{bis:.006});for(const yy of o.pleine?[]:[.55,1.5])b.box(m,w/2,yy,0,w-.26,.72,.062,{bis:.02});if(o.pleine)for(const yy of[.35,1.05,1.75])b.box('fonte',w/2-.05,yy,0,w-.14,.06,.07);for(const s of[-1,1]){b.sph('laiton',w-.09,1.02,s*.06,.030,{seg:10});b.box('laiton',w-.09,1.02,s*.028,.05,.17,.012)}b.fin();this.racine.add(pv);
     const c={x:p.x,z:p.z,hx:w/2,hz:.05,a,y0:p.y,y1:p.y+h,on:true,vue:true,porte:true};this.colliders.push(c);const Z=this,G=this.G;const D={pv,c,a,ouverte:false,t:0,cle:o.cle||null,sens:o.sens??1,angle:o.angle??1.75,bloque:o.bloque||null,

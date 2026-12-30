@@ -5,7 +5,7 @@ import {tr,langue} from './langue.js';
 const $=i=>document.getElementById(i);
 export const DEF={qualite:'moyen',reso:'auto',fov:68,lum:1,contraste:1,style:'normal',grain:1,halo:1,aberr:1,neige:1,ips:0,compteur:false,
   vol:.9,vFx:1,vAmb:1,vMus:1,vSurs:1,casque:true,nuit:false,mono:false,
-  sens:1,inverse:false,lissage:0,courir:'tenir',yeux:'tenir',touches:{},sensM:1,boutons:{},
+  sens:1,inverse:false,lissage:0,courir:'tenir',touches:{},sensM:1,boutons:{},
   langue:'fr',diff:'normale',indices:5,repere:'bloque',viseur:'toujours',objBref:false,
   secousses:1,balance:1,deform:1,clign:false,lisible:false,sst:true,sstT:1,sstF:'aucun',sons:false,lampe:1};
 export const STYLES=['normal','film','camescope','nb','nuit','rouge'];
@@ -25,7 +25,7 @@ const TABLE={
   Son:[C('vol','Volume général','',0,1,.02),C('vFx','Effets','Pas, pas, vaisselle, souffle.',0,1,.05),C('vAmb','Ambiance','Bourdonnements, feu, machines.',0,1,.05),C('vMus','Musique','',0,1,.05),C('vSurs','Sursauts','Les sons les plus violents.',.2,1,.05),
     L('casque','Écoute','Au casque, vous entendez d’où vient le bruit.',[[true,'Casque'],[false,'Haut-parleurs']]),B('nuit','Mode nuit','Rapproche les sons faibles et les sons forts.'),B('mono','Son mono','Le même son dans les deux oreilles.'),{c:'bouton',t:'Tester le son',b:'Écouter les grelots',fn:'test'}],
   Commandes:[C('sens','Sensibilité de la souris','',.2,3,.05,dec),B('inverse','Inverser l’axe vertical',''),C('lissage','Lissage de la souris','Mouvements plus doux, moins directs.',0,1,.1),
-    L('courir','Courir','',[['tenir','Maintenir la touche'],['bascule','Appuyer une fois']]),L('yeux','Fermer les yeux','',[['tenir','Maintenir la touche'],['bascule','Appuyer une fois']]),{c:'touches'},{c:'boutons'}],
+    L('courir','Courir','',[['tenir','Maintenir la touche'],['bascule','Appuyer une fois']]),{c:'touches'},{c:'boutons'}],
   Jeu:[L('diff','Difficulté','Modifiable à tout moment.',DIFF.map(([v,t])=>[v,t.split(' :')[0]])),L('indices','Indices si vous êtes bloqué','La touche d’indice fonctionne toujours.',[[0,'Jamais'],[3,'Après 3 minutes'],[5,'Après 5 minutes'],[10,'Après 10 minutes']]),
     L('repere','Repère du prochain but','Un losange et sa distance, à l’écran.',[['jamais','Jamais'],['bloque','Quand le jeu le juge utile'],['tab','Aussi avec la touche d’objectif'],['toujours','Toujours']]),B('objBref','Masquer l’objectif après quelques secondes','Sinon, il reste affiché en haut à gauche.'),L('viseur','Point au centre de l’écran','',[['toujours','Toujours'],['cible','Sur un objet seulement'],['jamais','Jamais']])],
   Confort:[C('secousses','Tremblements de l’image','',0,1,.1),C('balance','Balancement de la marche','',0,1,.1),C('deform','Déformation par la peur','L’image se trouble quand elle est proche.',0,1,.1),B('clign','Réduire les clignotements','Lampe et lumières restent stables.'),

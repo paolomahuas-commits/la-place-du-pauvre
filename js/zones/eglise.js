@@ -24,14 +24,13 @@ export class ZoneEglise extends Zone{
     // la sacristie (est, au sud), la tribune (au fond, à droite), le confessionnal (ouest)
     const serre=E.cleSac;B.mur('boiserie',5.6,9,10,9,3,.16,{trous:[{d:1.4,l:1.3,b:0,h:2.3}]});if(!serre){B.box('laque',7,1.15,9,1.3,2.3,.1,{col:true});this.use(7,1.1,8.9,'Ouvrir la sacristie',()=>{G.S.joue('porte_fermee',{v:.8});G.dit('Fermée à clé.')},{r:1.8})}B.mur('boiserie',5.6,9,5.6,15,3,.16);B.at(9.5,0,12.5,-PI/2,()=>meubles.armoire(B,1.3,2.1,.6));B.at(7.6,0,14.4,PI,()=>meubles.commode(B,1.4,.95,.5));this.vol.lampe(7.8,2.4,12,'#ffb466',3,6,0);
     B.at(-9.0,0,3.5,PI/2,()=>meubles.armoire(B,1.5,2.4,.9));B.at(-9.0,0,5.4,PI/2,()=>meubles.armoire(B,1.5,2.4,.9));
-    const P=[[0,7.6,.98,14.35],[1,-8.3,.05,4.45],[2,4.6,.25,-13.6]];this.poidsL=P;this.poids=P.map(([i,x,y,z])=>{const p=prend(this,x,y,z,'Prendre un poids d’horloge',FORMES.poids,()=>{E.poidsN=(E.poidsN||0)+1;E['pd'+i]=1;this.suivre()},{on:!E['pd'+i]});if(E['pd'+i])p.cache();return p});
+    const P=[[0,7.6,.952,14.35],[1,-8.3,.002,4.45],[2,4.6,.25,-13.6]];this.poidsL=P;this.poids=P.map(([i,x,y,z])=>{const p=prend(this,x,y,z,'Prendre un poids d’horloge',FORMES.poids,()=>{E.poidsN=(E.poidsN||0)+1;E['pd'+i]=1;this.suivre()},{on:!E['pd'+i]});if(E['pd'+i])p.cache();return p});
     // la corde, au pied du clocher
     B.box('bois',-7.6,3.2,-12.4,1.8,.2,1.8);B.cyl('laine',-7.6,H/2+.5,-12.4,.035,.035,H-1,{seg:8});B.cyl('velours_rouge',-7.6,1.4,-12.4,.07,.07,.6,{seg:10});this.vol.lampe(-7.6,2.6,-11.6,'#ffb466',3,5,0);
     this.poses=[];for(let i=0;i<3;i++){const g=new T.Group();g.position.set(-8.4+i*.4,.0,-13.6);g.visible=i<(E.accroches||0);this.racine.add(g);const b=new Bat({racine:g,colliders:[]});FORMES.poids(b);b.fin();this.poses.push(g)}
     this.corde=this.use(-7.6,1.3,-12.4,()=>(E.accroches||0)>=3?'Sonner la cloche':(E.poidsN||0)>0?'Accrocher le poids':'Tirer la corde',()=>this.tire(),{r:2.2});
-    // caches : sous les bâches de la sacristie et dans le confessionnal
-    B.at(8.6,0,10.6,0,()=>meubles.lit(B,.9,1.9,'#4a3a5a'));this.cA=this.couchette(8.6,.68,9.95,0,{txt:'Se cacher sous les chasubles',cote:1,dev:1.0,fl:.95,mil:.8,oeil:.2});
-    B.at(-8.6,0,-4,0,()=>meubles.lit(B,.9,1.9,'#2a2a2a'));this.cB=this.couchette(-8.6,.68,-4.65,0,{txt:'Se cacher sous le drap mortuaire',cote:-1,dev:1.0,fl:.95,mil:.8,oeil:.2});
+    // les chandelles du voyageur : dans la sacristie et au fond de l'église
+    this.chandelle(8.2,11.0);this.chandelle(-8.2,-3.6);this.chandelle(8.2,-9.6);
     // le portail
     B.box('bois',0,1.6,14.86,2.4,3.2,.1);this.use(0,1.2,14.7,()=>E.sonne?'Descendre chez Augustine':'Pousser le portail',()=>{if(!E.sonne){G.S.joue('porte_fermee',{p:V(0,1,15),v:.9});G.dit('La neige a bloqué le portail. La cloche la ferait tomber.');return}G.J.intouchable=true;G.va('reveillon',0)},{r:2.2});
     this.noel=new Noel(this,{vitP:3.25});this.noel.portee=.9}
@@ -48,14 +47,14 @@ export class ZoneReveillon extends Zone{
   async construit(){const G=this.G,E=G.etat,B=this.B;seme(3);const H=3;this.interieur([-5.2,-.2,-5.2,5.2,H+.2,5.2],{dens:.02,brume:0x070402,pas:.5,pous:.3});this.bornes=[-5,-5,5,5];this.centre=V(0,1.6,2);this.surface=()=>'bois';this.expo=1.3;
     B.box('parquet',0,-.06,0,10,.12,10,{duv:0,var:0});deco.salle(B,-5,-5,5,5,H,{mur:'papier_or',bas:1.0,plafond:true,corniche:true,sol:false});for(const x of[-2.6,0,2.6])B.box('bois',x,H-.09,0,.18,.18,10);
     fenetre(B,-4.86,1.7,0,1.2,1.2,PI/2,{neige:false});carreaux(this,-4.86,1.7,0,PI/2,1.2,1.2);carreaux(this,4.86,1.7,0,-PI/2,1.2,1.2);lustre(this,0,2.25,0);fenetre(B,4.86,1.7,0,1.2,1.2,-PI/2,{neige:false});
-    tapis(this,0,0,4.4,3.6);sapinNoel(this,-4.1,-3.2,2.5);tableau(this,0,1.85,-4.86,0,.9,.62);tableau(this,1.7,1.8,-4.86,0,.4,.52,1);tableau(this,-1.7,1.8,-4.86,0,.4,.52,1);tableau(this,4.86,1.8,-2.6,-PI/2,.6,.46);branches(this,-4.8,2.72,-4.82,4.8,2.72,-4.82,{arc:4});
+    tapis(this,0,0,4.4,3.6);sapinNoel(this,-4.1,-3.2,2.5);tableau(this,0,1.85,-4.88,0,.9,.62);tableau(this,1.7,1.8,-4.88,0,.4,.52,1);tableau(this,-1.7,1.8,-4.88,0,.4,.52,1);tableau(this,4.88,1.8,-2.6,-PI/2,.6,.46);branches(this,-4.8,2.72,-4.82,4.8,2.72,-4.82,{arc:4});
     for(const[x,h]of[[0,.26],[-.18,.18]])halo(this,x,.77+h+.04,x?.05:0,'#ffb050',.6,.4);for(const[x,h]of[[3.1,.2],[3.7,.14]])halo(this,x,.94+h,-4.6,'#ffb050',.8,.55);
     B.at(-3.4,0,-4.5,0,()=>meubles.armoire(B,1.3,2.2,.6,false));B.at(3.4,0,-4.6,0,()=>meubles.commode(B,1.5,.9,.5));for(const[x,z,h]of[[3.1,-4.6,.2],[3.7,-4.6,.14]])meubles.bougie(B,x,.9,z,h);
     B.at(0,0,0,0,()=>meubles.table(B,2.0,1.2));B.box('creme',0,.765,0,1.9,.008,1.1,{var:0});for(const[x,z,r]of[[-.6,.95,PI],[.6,.95,PI],[-.6,-.95,0],[.6,-.95,0],[1.45,0,-PI/2]])B.at(x,0,z,r,()=>meubles.chaise(B,'bois',false));
     for(const[x,z]of[[-.6,.38],[.6,.38],[-.6,-.38],[.6,-.38]])B.cyl('creme',x,.782,z,.14,.12,.02,{seg:20});meubles.bougie(B,0,.77,0,.26);meubles.bougie(B,-.18,.77,.05,.18);this.vol.lampe(0,1.7,0,'#ffae58',6,8,0);this.vol.lampe(3.4,1.4,-4,'#ffae58',3,5,0);
     this.noel=new Noel(this,{});
     this.iT=this.use(1.0,.95,.3,'S’approcher de la table',()=>this.choisir(),{r:2.4,on:false,murs:false});
-    mot(this,-.2,.79,.45,0,'La dernière page','Ma Louise,\n\nj’ai promis ta place quand tu avais deux ans, pour qu’elle ne la prenne pas ce soir-là. La promesse court toujours.\n\nTu peux me laisser la lui payer. Tu peux la payer toi-même. Ou tu peux faire ce qu’aucun de nous n’a osé : lui mettre son couvert, et l’inviter de bon cœur. Mais elle saura si tu as été chiche ce soir.','Augustine',{plat:true,fn:()=>{this.lu=1;this.iT.on=true;G.objectif('Choisir, à la table de ma grand-mère',[0,1.5])}})}
+    mot(this,-.2,.772,.45,0,'La dernière page','Ma Louise,\n\nj’ai promis ta place quand tu avais deux ans, pour qu’elle ne la prenne pas ce soir-là. La promesse court toujours.\n\nTu peux me laisser la lui payer. Tu peux la payer toi-même. Ou tu peux faire ce qu’aucun de nous n’a osé : lui mettre son couvert, et l’inviter de bon cœur. Mais elle saura si tu as été chiche ce soir.','Augustine',{plat:true,fn:()=>{this.lu=1;this.iT.on=true;G.objectif('Choisir, à la table de ma grand-mère',[0,1.5])}})}
   async choisir(){const G=this.G,E=G.etat,N=this.noel;if(this.occ)return;this.occ=1;this.iT.on=false;const c=(E.couverts||0),n=G.niveau();
     const i=await G.choix('Elle attend, debout, de l’autre côté de la table.',['Laisser Augustine donner sa chaise','M’asseoir à sa place','Mettre un couvert de plus et l’inviter']);
     G.J.fige++;N.regarde=false;const assieds=()=>{N.attable(1.55,0,-PI/2,1e6,()=>{})};
